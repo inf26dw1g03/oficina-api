@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const ctrl = require('../controllers/intervencoesController');
+router.get('/', ctrl.getAll);
+router.get('/:id', ctrl.getById);
+router.post('/', ctrl.create);
+router.put('/:id', ctrl.update);
+router.delete('/:id', ctrl.remove);
+router.get('/:id/pecas', ctrl.getPecasByIntervencao);
+router.post('/:id/pecas', ctrl.addPecaToIntervencao);
+router.delete('/:id/pecas/:pecaId', ctrl.removePecaFromIntervencao);
+module.exports = router;

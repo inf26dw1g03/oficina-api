@@ -1,0 +1,28 @@
+services:
+  db:
+    image: inf26dw1g03/oficina-mysql-db:latest
+    container_name: oficina_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: oficina_db
+      MYSQL_USER: oficina_user
+      MYSQL_PASSWORD: oficina_password
+    ports:
+      - "3306:3306"
+
+  api:
+    image: inf26dw1g03/oficina-node-api:latest
+    container_name: oficina_node_api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_USER: oficina_user
+      DB_PASSWORD: oficina_password
+      DB_NAME: oficina_db
+      DB_PORT: 3306
+    ports:
+      - "3000:3000"

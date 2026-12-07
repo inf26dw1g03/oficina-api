@@ -1,0 +1,469 @@
+openapi: 3.0.3
+info:
+  contact:
+    email: A050069@umaia.pt, A049055@umaia.pt
+    name: Rodrigo Linhas, Tomas Fonseca
+  title: API REST - Gestão de Oficina Automóvel (Desenvolvimento Web I 1º semestre)
+  description: >
+    Camada de serviços REST desenvolvida segundo a abordagem Design-First para gestão de clientes,
+    viaturas, intervenções técnicas e peças (com relações 1:n e m:n).
+  version: 0.0.1
+servers:
+  - url: http://localhost:3000/api
+    description: Servidor de Desenvolvimento (Docker)
+
+
+paths:
+  /clientes:
+    get:
+      tags: [Clientes]
+      summary: Listar todos os clientes (com filtro opcional por nome ou NIF)
+      parameters:
+        - in: query
+          name: nome
+          schema:
+            type: string
+        - in: query
+          name: nif
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de clientes obtida com sucesso
+    post:
+      tags: [Clientes]
+      summary: Criar um novo cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteInput'
+      responses:
+        '201':
+          description: Cliente criado com sucesso
+        '400':
+          description: Dados inválidos
+
+  /clientes/{id}:
+    get:
+      tags: [Clientes]
+      summary: Obter detalhes de um cliente e as suas viaturas (1:n)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Dados do cliente
+        '404':
+          description: Cliente não encontrado
+    put:
+      tags: [Clientes]
+      summary: Atualizar um cliente existente
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteInput'
+      responses:
+        '200':
+          description: Cliente atualizado
+    delete:
+      tags: [Clientes]
+      summary: Apagar um cliente
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cliente removido com sucesso
+
+  /viaturas:
+    get:
+      tags: [Viaturas]
+      summary: Listar todas as viaturas (filtros por marca, matrícula ou cliente)
+      parameters:
+        - in: query
+          name: marca
+          schema:
+            type: string
+        - in: query
+          name: matricula
+          schema:
+            type: string
+        - in: query
+          name: cliente_id
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista de viaturas
+    post:
+      tags: [Viaturas]
+      summary: Registar uma nova viatura associada a um cliente 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViaturaInput'
+      responses:
+        '201':
+          description: Viatura registada
+
+  /viaturas/{id}:
+    get:
+      tags: [Viaturas]
+      summary: Obter detalhes de uma viatura pelo ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Viatura encontrada
+        '404':
+          description: Viatura não encontrada
+    put:
+      tags: [Viaturas]
+      summary: Atualizar dados da viatura
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViaturaInput'
+      responses:
+        '200':
+          description: Viatura atualizada
+    delete:
+      tags: [Viaturas]
+      summary: Remover uma viatura
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Viatura removida
+
+  /intervencoes:
+    get:
+      tags: [Intervenções]
+      summary: Listar intervenções (filtros por estado, viatura_id ou data_entrada)
+      parameters:
+        - in: query
+          name: estado
+          schema:
+            type: string
+            enum: [pendente, em_curso, concluida, faturada]
+        - in: query
+          name: viatura_id
+          schema:
+            type: integer
+        - in: query
+          name: data_entrada
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Lista de intervenções
+    post:
+      tags: [Intervenções]
+      summary: Criar uma nova intervenção para uma viatura 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IntervencaoInput'
+      responses:
+        '201':
+          description: Intervenção criada
+
+  /intervencoes/{id}:
+    get:
+      tags: [Intervenções]
+      summary: Obter detalhes da intervenção, peças aplicadas (m:n) e custo total
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Detalhes completos da intervenção
+        '404':
+          description: Intervenção não encontrada
+    put:
+      tags: [Intervenções]
+      summary: Atualizar uma intervenção
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IntervencaoInput'
+      responses:
+        '200':
+          description: Intervenção atualizada
+    delete:
+      tags: [Intervenções]
+      summary: Apagar uma intervenção
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Intervenção removida
+
+  /intervencoes/{id}/pecas:
+    get:
+      tags: [Intervenções]
+      summary: Listar todas as peças associadas a uma intervenção 
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Peças aplicadas na intervenção
+    post:
+      tags: [Intervenções]
+      summary: Associar uma peça a uma intervenção 
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [peca_id, quantidade]
+              properties:
+                peca_id:
+                  type: integer
+                  example: 1
+                quantidade:
+                  type: integer
+                  example: 2
+      responses:
+        '201':
+          description: Peça associada com sucesso
+
+  /intervencoes/{id}/pecas/{pecaId}:
+    delete:
+      tags: [Intervenções]
+      summary: Remover uma peça de uma intervenção 
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: pecaId
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Peça desassociada da intervenção
+
+  /pecas:
+    get:
+      tags: [Peças]
+      summary: Listar catálogo de peças (filtros por categoria, nome ou preco_max)
+      parameters:
+        - in: query
+          name: categoria
+          schema:
+            type: string
+        - in: query
+          name: nome
+          schema:
+            type: string
+        - in: query
+          name: preco_max
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Lista de peças
+    post:
+      tags: [Peças]
+      summary: Adicionar uma nova peça ao catálogo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PecaInput'
+      responses:
+        '201':
+          description: Peça criada
+
+  /pecas/{id}:
+    get:
+      tags: [Peças]
+      summary: Obter detalhes de uma peça
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Detalhes da peça
+    put:
+      tags: [Peças]
+      summary: Atualizar uma peça
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PecaInput'
+      responses:
+        '200':
+          description: Peça atualizada
+    delete:
+      tags: [Peças]
+      summary: Remover uma peça do catálogo
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Peça removida
+
+components:
+  schemas:
+    ClienteInput:
+      type: object
+      required: [nome, nif, telefone, email]
+      properties:
+        nome:
+          type: string
+          example: "Rodrigo Linhas"
+        nif:
+          type: string
+          example: "245987123"
+        telefone:
+          type: string
+          example: "910000111"
+        email:
+          type: string
+          example: "a050069@umaia.pt"
+    ViaturaInput:
+      type: object
+      required: [cliente_id, matricula, marca, modelo, ano, quilometragem]
+      properties:
+        cliente_id:
+          type: integer
+          example: 1
+        matricula:
+          type: string
+          example: "30-jm-17"
+        marca:
+          type: string
+          example: "Ford"
+        modelo:
+          type: string
+          example: "Focus 1.6 TDCi"
+        ano:
+          type: integer
+          example: 2010
+        quilometragem:
+          type: integer
+          example: 220000
+    IntervencaoInput:
+      type: object
+      required: [viatura_id, descricao, data_entrada, estado, custo_mao_obra]
+      properties:
+        viatura_id:
+          type: integer
+          example: 1
+        descricao:
+          type: string
+          example: "Revisão completa e diagnóstico"
+        data_entrada:
+          type: string
+          format: date
+          example: "2026-10-04"
+        estado:
+          type: string
+          enum: [pendente, em_curso, concluida, faturada]
+          example: "em_curso"
+        custo_mao_obra:
+          type: number
+          example: 50.00
+    PecaInput:
+      type: object
+      required: [referencia, nome, categoria, preco_unitario, stock]
+      properties:
+        referencia:
+          type: string
+          example: "FIL-099"
+        nome:
+          type: string
+          example: "Filtro de Óleo Performance"
+        categoria:
+          type: string
+          example: "Filtros"
+        preco_unitario:
+          type: number
+          example: 15.90
+        stock:
+          type: integer
+          example: 20
