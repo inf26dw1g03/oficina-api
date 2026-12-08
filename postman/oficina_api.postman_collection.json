@@ -1,0 +1,1714 @@
+{
+  "info": {
+    "_postman_id": "accf7091-bd25-401f-a75c-6327bf72c296",
+    "name": "API REST - Gestão de Oficina Automóvel (Desenvolvimento Web I 1º semestre)",
+    "description": "Camada de serviços REST desenvolvida segundo a abordagem Design-First para gestão de clientes, viaturas, intervenções técnicas e peças (com relações 1:n e m:n).\n\n\nContact Support:\n Name: Rodrigo Linhas, Tomas Fonseca\n Email: A050069@umaia.pt, A049055@umaia.pt",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60772293",
+    "_collection_link": "https://go.postman.co/collection/60772293-accf7091-bd25-401f-a75c-6327bf72c296?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "clientes",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "Obter detalhes de um cliente e as suas viaturas (1:n)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Dados do cliente",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                },
+                {
+                  "name": "Cliente não encontrado",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Atualizar um cliente existente",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Rodrigo Linhas\",\n  \"nif\": \"245987123\",\n  \"telefone\": \"910000111\",\n  \"email\": \"a050069@umaia.pt\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente atualizado",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Rodrigo Linhas\",\n  \"nif\": \"245987123\",\n  \"telefone\": \"910000111\",\n  \"email\": \"a050069@umaia.pt\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Apagar um cliente",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente removido com sucesso",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listar todos os clientes (com filtro opcional por nome ou NIF)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes?nome=string&nif=string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "string"
+                },
+                {
+                  "key": "nif",
+                  "value": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Lista de clientes obtida com sucesso",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes?nome=string&nif=string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ],
+                  "query": [
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nif",
+                      "value": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Criar um novo cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rodrigo Linhas\",\n  \"nif\": \"245987123\",\n  \"telefone\": \"910000111\",\n  \"email\": \"a050069@umaia.pt\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Cliente criado com sucesso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Rodrigo Linhas\",\n  \"nif\": \"245987123\",\n  \"telefone\": \"910000111\",\n  \"email\": \"a050069@umaia.pt\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            },
+            {
+              "name": "Dados inválidos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nome\": \"Rodrigo Linhas\",\n  \"nif\": \"245987123\",\n  \"telefone\": \"910000111\",\n  \"email\": \"a050069@umaia.pt\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "viaturas",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "Obter detalhes de uma viatura pelo ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/viaturas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "viaturas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Viatura encontrada",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/viaturas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "viaturas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                },
+                {
+                  "name": "Viatura não encontrada",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/viaturas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "viaturas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Atualizar dados da viatura",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cliente_id\": 1,\n  \"matricula\": \"30-jm-17\",\n  \"marca\": \"Ford\",\n  \"modelo\": \"Focus 1.6 TDCi\",\n  \"ano\": 2010,\n  \"quilometragem\": 220000\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/viaturas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "viaturas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Viatura atualizada",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"cliente_id\": 1,\n  \"matricula\": \"30-jm-17\",\n  \"marca\": \"Ford\",\n  \"modelo\": \"Focus 1.6 TDCi\",\n  \"ano\": 2010,\n  \"quilometragem\": 220000\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/viaturas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "viaturas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Remover uma viatura",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/viaturas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "viaturas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Viatura removida",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/viaturas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "viaturas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listar todas as viaturas (filtros por marca, matrícula ou cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/viaturas?marca=string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaturas"
+              ],
+              "query": [
+                {
+                  "key": "marca",
+                  "value": "string"
+                },
+                {
+                  "key": "matricula",
+                  "value": "string",
+                  "disabled": true
+                },
+                {
+                  "key": "cliente_id",
+                  "value": "2271",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Lista de viaturas",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/viaturas?marca=string&matricula=string&cliente_id=2271",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "viaturas"
+                  ],
+                  "query": [
+                    {
+                      "key": "marca",
+                      "value": "string"
+                    },
+                    {
+                      "key": "matricula",
+                      "value": "string"
+                    },
+                    {
+                      "key": "cliente_id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Registar uma nova viatura associada a um cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 1,\n  \"matricula\": \"30-jm-17\",\n  \"marca\": \"Ford\",\n  \"modelo\": \"Focus 1.6 TDCi\",\n  \"ano\": 2010,\n  \"quilometragem\": 220000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/viaturas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "viaturas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Viatura registada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cliente_id\": 1,\n  \"matricula\": \"30-jm-17\",\n  \"marca\": \"Ford\",\n  \"modelo\": \"Focus 1.6 TDCi\",\n  \"ano\": 2010,\n  \"quilometragem\": 220000\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/viaturas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "viaturas"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "intervencoes",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "pecas",
+              "item": [
+                {
+                  "name": "{pecaId}",
+                  "item": [
+                    {
+                      "name": "Remover uma peça de uma intervenção",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/intervencoes/:id/pecas/:pecaId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "intervencoes",
+                            ":id",
+                            "pecas",
+                            ":pecaId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2271"
+                            },
+                            {
+                              "key": "pecaId",
+                              "value": "2271"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "Peça desassociada da intervenção",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/intervencoes/:id/pecas/:pecaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "intervencoes",
+                                ":id",
+                                "pecas",
+                                ":pecaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "2271"
+                                },
+                                {
+                                  "key": "pecaId",
+                                  "value": "2271"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Listar todas as peças associadas a uma intervenção",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/intervencoes/:id/pecas",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "intervencoes",
+                        ":id",
+                        "pecas"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Peças aplicadas na intervenção",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/intervencoes/:id/pecas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "intervencoes",
+                            ":id",
+                            "pecas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2271"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    }
+                  ]
+                },
+                {
+                  "name": "Associar uma peça a uma intervenção",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"peca_id\": 1,\n  \"quantidade\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/intervencoes/:id/pecas",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "intervencoes",
+                        ":id",
+                        "pecas"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Peça associada com sucesso",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"peca_id\": 1,\n  \"quantidade\": 2\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/intervencoes/:id/pecas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "intervencoes",
+                            ":id",
+                            "pecas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2271"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Obter detalhes da intervenção, peças aplicadas (m:n) e custo total",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/intervencoes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "intervencoes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Detalhes completos da intervenção",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/intervencoes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "intervencoes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                },
+                {
+                  "name": "Intervenção não encontrada",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/intervencoes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "intervencoes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Atualizar uma intervenção",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"viatura_id\": 1,\n  \"descricao\": \"Revisão completa e diagnóstico\",\n  \"data_entrada\": \"2026-10-04\",\n  \"estado\": \"em_curso\",\n  \"custo_mao_obra\": 50\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/intervencoes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "intervencoes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Intervenção atualizada",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"viatura_id\": 1,\n  \"descricao\": \"Revisão completa e diagnóstico\",\n  \"data_entrada\": \"2026-10-04\",\n  \"estado\": \"em_curso\",\n  \"custo_mao_obra\": 50\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/intervencoes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "intervencoes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Apagar uma intervenção",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/intervencoes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "intervencoes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Intervenção removida",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/intervencoes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "intervencoes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listar intervenções (filtros por estado, viatura_id ou data_entrada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/intervencoes?estado=faturada&viatura_id=2271&data_entrada=1982-02-15",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "intervencoes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "faturada"
+                },
+                {
+                  "key": "viatura_id",
+                  "value": "2271"
+                },
+                {
+                  "key": "data_entrada",
+                  "value": "1982-02-15"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Lista de intervenções",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/intervencoes?estado=faturada&viatura_id=2271&data_entrada=1982-02-15",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "intervencoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "estado",
+                      "value": "faturada"
+                    },
+                    {
+                      "key": "viatura_id",
+                      "value": "2271"
+                    },
+                    {
+                      "key": "data_entrada",
+                      "value": "1982-02-15"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Criar uma nova intervenção para uma viatura",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"viatura_id\": 1,\n  \"descricao\": \"Revisão completa e diagnóstico\",\n  \"data_entrada\": \"2026-10-04\",\n  \"estado\": \"em_curso\",\n  \"custo_mao_obra\": 50\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/intervencoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "intervencoes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Intervenção criada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"viatura_id\": 1,\n  \"descricao\": \"Revisão completa e diagnóstico\",\n  \"data_entrada\": \"2026-10-04\",\n  \"estado\": \"em_curso\",\n  \"custo_mao_obra\": 50\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/intervencoes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "intervencoes"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pecas",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "Obter detalhes de uma peça",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/pecas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pecas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Detalhes da peça",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/pecas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "pecas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Atualizar uma peça",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"referencia\": \"FIL-099\",\n  \"nome\": \"Filtro de Óleo Performance\",\n  \"categoria\": \"Filtros\",\n  \"preco_unitario\": 15.9,\n  \"stock\": 20\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pecas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pecas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Peça atualizada",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"referencia\": \"FIL-099\",\n  \"nome\": \"Filtro de Óleo Performance\",\n  \"categoria\": \"Filtros\",\n  \"preco_unitario\": 15.9,\n  \"stock\": 20\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/pecas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "pecas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "Remover uma peça do catálogo",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/pecas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pecas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2271"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Peça removida",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/pecas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "pecas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2271"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listar catálogo de peças (filtros por categoria, nome ou preco_max)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pecas?categoria=string&nome=string&preco_max=4879.181657020246",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pecas"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "string"
+                },
+                {
+                  "key": "nome",
+                  "value": "string"
+                },
+                {
+                  "key": "preco_max",
+                  "value": "4879.181657020246"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Lista de peças",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/pecas?categoria=string&nome=string&preco_max=4879.181657020246",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pecas"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoria",
+                      "value": "string"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "string"
+                    },
+                    {
+                      "key": "preco_max",
+                      "value": "4879.181657020246"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Adicionar uma nova peça ao catálogo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"referencia\": \"FIL-099\",\n  \"nome\": \"Filtro de Óleo Performance\",\n  \"categoria\": \"Filtros\",\n  \"preco_unitario\": 15.9,\n  \"stock\": 20\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pecas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pecas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Peça criada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"referencia\": \"FIL-099\",\n  \"nome\": \"Filtro de Óleo Performance\",\n  \"categoria\": \"Filtros\",\n  \"preco_unitario\": 15.9,\n  \"stock\": 20\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/pecas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pecas"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ]
+}

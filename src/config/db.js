@@ -7,9 +7,10 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || 'oficina_password',
   database: process.env.DB_NAME || 'oficina_db',
   port: process.env.DB_PORT || 3306,
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
 });
 
-module.exports = pool;
+module.exports = pool; 

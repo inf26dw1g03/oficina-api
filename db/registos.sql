@@ -1,4 +1,4 @@
---Estes dados foram gerados atraves de inteligencia artificial
+-- Estes dados foram gerados atraves de inteligencia artificial
 
 
 USE oficina_db;

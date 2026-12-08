@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>relatório.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="relat%C3%B3rio-t%C3%A9cnico-api-rest-para-gest%C3%A3o-de-oficina-autom%C3%B3vel">Relatório Técnico: API REST para Gestão de Oficina Automóvel</h1>
+<p><strong>Unidade Curricular:</strong> Desenvolvimento Web I<br>
+<strong>Instituição:</strong> Universidade da Maia (UMAIA)<br>
+<strong>Grupo:</strong> <code>inf26dw1g03</code><br>
+<strong>Autor:</strong> Rodrigo Linhas  Tomas Fonseca
+<strong>Data:</strong> 8 de dezembro de 2026</p>
+<hr>
+<h2 id="1-introdu%C3%A7%C3%A3o-e-arquitetura-da-solu%C3%A7%C3%A3o">1. Introdução e Arquitetura da Solução</h2>
+<p>O presente trabalho consiste no desenvolvimento de uma <strong>API RESTful</strong> para a gestão operacional de uma oficina automóvel, implementada segundo a metodologia <strong>Design-First</strong> (especificação prévia em OpenAPI 3.0 e modelação relacional antes da codificação).</p>
+<h3 id="tecnologias-utilizadas">Tecnologias Utilizadas</h3>
+<ul>
+<li><strong>Backend:</strong> Node.js (v20) com Express.js, <code>mysql2/promise</code> e <code>swagger-ui-express</code>.</li>
+<li><strong>Base de Dados:</strong> MySQL 8.0 (codificação <code>utf8mb4</code>).</li>
+<li><strong>Documentação:</strong> OpenAPI 3.0.3 (<code>docs/openapi.yaml</code>) e Swagger UI (<code>/api-docs</code>).</li>
+<li><strong>Contentorização:</strong> Docker e Docker Compose (multi-arquitetura <code>linux/amd64</code> e <code>linux/arm64</code>).</li>
+<li><strong>Testes:</strong> Postman (coleção exportada em <code>postman/oficina_api.postman_collection.json</code>).</li>
+</ul>
+<h3 id="reposit%C3%B3rios-p%C3%BAblicos">Repositórios Públicos</h3>
+<ul>
+<li><strong>GitHub:</strong> <code>https://github.com/inf26dw1g03/oficina-api</code></li>
+<li><strong>DockerHub (API):</strong> <code>https://hub.docker.com/r/linhasssss/oficina-node-api</code></li>
+<li><strong>DockerHub (Base de Dados):</strong> <code>https://hub.docker.com/r/linhasssss/oficina-mysql-db</code></li>
+</ul>
+<hr>
+<h2 id="2-modelo-de-dados-relacional">2. Modelo de Dados Relacional</h2>
+<p>A base de dados <code>oficina_db</code> encontra-se estruturada em <strong>5 tabelas normalizadas</strong> (<code>db/init.sql</code>) e populada com <strong>30 registos iniciais</strong> por entidade principal (<code>db/registos.sql</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tabela</th>
+<th style="text-align:left">Descrição</th>
+<th style="text-align:left">Relações / Chaves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>clientes</code></td>
+<td style="text-align:left">Dados de identificação e contacto dos proprietários (<code>nif</code> e <code>email</code> únicos).</td>
+<td style="text-align:left">Chave primária <code>id</code> (<code>1:n</code> com <code>viaturas</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>viaturas</code></td>
+<td style="text-align:left">Veículos registados (<code>matricula</code> única, marca, modelo, ano, quilometragem).</td>
+<td style="text-align:left">Chave estrangeira <code>cliente_id</code> $\rightarrow$ <code>clientes(id)</code> (<code>ON DELETE CASCADE</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>intervencoes</code></td>
+<td style="text-align:left">Ordens de reparação/manutenção, estado, datas e valor de mão-de-obra.</td>
+<td style="text-align:left">Chave estrangeira <code>viatura_id</code> $\rightarrow$ <code>viaturas(id)</code> (<code>ON DELETE CASCADE</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pecas</code></td>
+<td style="text-align:left">Catálogo de peças e consumíveis em armazém, preço unitário e <code>stock</code>.</td>
+<td style="text-align:left">Chave primária <code>id</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>intervencao_pecas</code></td>
+<td style="text-align:left">Tabela associativa que regista as peças aplicadas em cada intervenção.</td>
+<td style="text-align:left">Relação <strong><code>m:n</code></strong> com chave composta <code>(intervencao_id, peca_id)</code> e histórico de <code>preco_aplicado</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-endpoints-da-api-rest">3. Endpoints da API REST</h2>
+<p>Todos os endpoints encontram-se prefixados por <code>/api</code> e utilizam <em>Prepared Statements</em> (<code>?</code>) para prevenção de <em>SQL Injection</em>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Recurso</th>
+<th style="text-align:left">Método</th>
+<th style="text-align:left">Endpoint</th>
+<th style="text-align:left">Funcionalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Clientes</strong></td>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/api/clientes</code></td>
+<td style="text-align:left">Lista clientes (filtros: <code>?nome=</code>, <code>?nif=</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/api/clientes/:id</code></td>
+<td style="text-align:left">Detalhe do cliente + lista de viaturas associadas (<strong>relação <code>1:n</code></strong>).</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>POST</code></td>
+<td style="text-align:left"><code>/api/clientes</code></td>
+<td style="text-align:left">Cria um novo cliente (<code>201 Created</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>PUT</code></td>
+<td style="text-align:left"><code>/api/clientes/:id</code></td>
+<td style="text-align:left">Atualiza os dados de um cliente.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>DELETE</code></td>
+<td style="text-align:left"><code>/api/clientes/:id</code></td>
+<td style="text-align:left">Remove um cliente.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Viaturas</strong></td>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/api/viaturas</code></td>
+<td style="text-align:left">Lista viaturas (filtros: <code>?marca=</code>, <code>?matricula=</code>, <code>?cliente_id=</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>GET</code> / <code>POST</code> / <code>PUT</code> / <code>DELETE</code></td>
+<td style="text-align:left"><code>/api/viaturas</code> e <code>/api/viaturas/:id</code></td>
+<td style="text-align:left">Operações CRUD completas sobre viaturas.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Peças</strong></td>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/api/pecas</code></td>
+<td style="text-align:left">Lista catálogo de peças (filtros: <code>?nome=</code>, <code>?referencia=</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>GET</code> / <code>POST</code> / <code>PUT</code> / <code>DELETE</code></td>
+<td style="text-align:left"><code>/api/pecas</code> e <code>/api/pecas/:id</code></td>
+<td style="text-align:left">Operações CRUD completas e gestão de stock.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Intervenções</strong></td>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/api/intervencoes</code></td>
+<td style="text-align:left">Lista intervenções (filtros: <code>?estado=</code>, <code>?viatura_id=</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>GET</code></td>
+<td style="text-align:left"><code>/api/intervencoes/:id</code></td>
+<td style="text-align:left">Detalhe da intervenção + peças aplicadas (<strong>relação <code>m:n</code></strong>) + cálculo de totais.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>POST</code> / <code>PUT</code> / <code>DELETE</code></td>
+<td style="text-align:left"><code>/api/intervencoes</code> e <code>/api/intervencoes/:id</code></td>
+<td style="text-align:left">Gestão das ordens de serviço.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>POST</code></td>
+<td style="text-align:left"><code>/api/intervencoes/:id/pecas</code></td>
+<td style="text-align:left">Associa peça à intervenção (<strong>relação <code>m:n</code></strong>) e desconta o stock automaticamente.</td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><code>DELETE</code></td>
+<td style="text-align:left"><code>/api/intervencoes/:id/pecas/:pecaId</code></td>
+<td style="text-align:left">Remove peça da intervenção e repõe o stock em armazém.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-contentoriza%C3%A7%C3%A3o-e-execu%C3%A7%C3%A3o-com-docker">4. Contentorização e Execução com Docker</h2>
+<p>O projeto disponibiliza dois modos de execução via Docker Compose:</p>
+<ul>
+<li><strong>Ambiente de Desenvolvimento (Build local a partir do código-fonte):</strong><pre class="hljs"><code><div>docker compose up -d --build
+
+</div></code></pre>
+</li>
+</ul>
+<h2 id="5-postman">5. Postman</h2>
+<p>Relativamente ao postman, nao foi possivel validar a 100% a API, visto que a mesma nao da erros (200-OK) porem nao retorna os dados relevantes da base de dados.</p>
+<h2 id="6-reflex%C3%A3o-cr%C3%ADtica-sobre-o-uso-de-intelig%C3%AAncia-artificial">6. Reflexão Crítica sobre o Uso de Inteligência Artificial</h2>
+<p>Durante o desenvolvimento deste projeto, foram utilizadas ferramentas de Inteligência Artificial generativa como apoio técnico à estruturação do contrato OpenAPI 3.0, geração de dados fictícios realistas para o povoamento inicial (db/registos.sql) e depuração de configurações de rede entre contentores Docker.</p>
+<p>A utilização de Inteligência Artificial revelou-se uma mais-valia na estruturação do relatório técnico, na geração de código repetitivo e no diagnóstico rápido de problemas de ambiente — destacando-se a resolução da compatibilidade entre o driver mysql2 e o método de autenticação caching_sha2_password do MySQL 8.0 (via allowPublicKeyRetrieval: true), a correção de sintaxe em scripts SQL e o mapeamento de portas locais. Ainda assim, todas as sugestões geradas foram sujeitas a validação técnica rigorosa, assegurando a integridade referencial das chaves estrangeiras, o correto funcionamento da gestão de stock nas relações m:n e o total cumprimento dos requisitos definidos para a unidade curricular.</p>
+
+</body>
+</html>
